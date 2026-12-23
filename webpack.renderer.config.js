@@ -1,6 +1,6 @@
 const path = require('path');
 const { merge } = require('webpack-merge');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 const base = require('./webpack.base.config');
 module.exports = merge(base, {
  target: 'electron-renderer', entry: { app: './src/app.tsx' },
@@ -9,5 +9,5 @@ module.exports = merge(base, {
   { test: /\.s?css$/, use: ['style-loader', 'css-loader', 'sass-loader'] },
   { test: /\.(gif|png|jpe?g|svg)$/, type: 'asset/resource' }
  ] },
- plugins: [new HtmlWebpackPlugin({ title: 'electron-react-typescript-webpack' })]
+ plugins: [new CopyWebpackPlugin({ patterns: [{ from: 'src/index.html', to: 'index.html' }] })]
 });
