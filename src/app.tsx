@@ -1,30 +1,14 @@
-/**
- * app
- */
-import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import Application from './Application';
 import './app.css';
 
-// Create main element
 const mainElement = document.createElement('div');
 document.body.appendChild(mainElement);
+const root = createRoot(mainElement);
+root.render(<Application />);
 
-// Render components
-const render = (Component: React.FunctionComponent) => {
-	ReactDOM.render(
-		<Component />,
-		mainElement
-	);
-};
-
-render(Application);
-
-// Hot Module Replacement API
-if (typeof module.hot !== 'undefined') {
-	module.hot.accept('./Application', () => {
-		import('./Application').then(World => {
-			render(World.default);
-		});
-	});
+if (module.hot) {
+ module.hot.accept('./Application', () => {
+  import('./Application').then(({ default: Component }) => root.render(<Component />));
+ });
 }

@@ -1,55 +1,13 @@
-import { Application } from 'spectron';
-import * as electronPath from 'electron';
+import { test, expect, _electron as electron } from '@playwright/test';
 import * as path from 'path';
 
-jest.setTimeout(10000);
-
-describe('Main window', () => {
-	let app: Application;
-
-	beforeEach(() => {
-		app = new Application({
-			path: electronPath.toString(),
-			args: [path.join(__dirname, '..', '..')]
-		});
-
-		return app.start();
-	});
-
-	afterEach(() => {
-		if (app.isRunning()) {
-			return app.stop();
-		}
-	});
-
-	it('opens the window', async () => {
-		const { client, browserWindow } = app;
-
-		await client.waitUntilWindowLoaded();
-		const title = await browserWindow.getTitle();
-
-		expect(title).toBe('Webpack App');
-	});
-
-	// it('increments the counter', async () => {
-	//     const { client, browserWindow } = app;
-
-	//     await client.waitUntilWindowLoaded();
-	//     await client.click('#increment');
-
-	//     const counterText = await client.getText('#counter-value');
-
-	//     expect(counterText).toBe('Current value: 1');
-	// });
-
-	// it('decrements the counter', async () => {
-	//     const { client, browserWindow } = app;
-
-	//     await client.waitUntilWindowLoaded();
-	//     await client.click('#decrement');
-
-	//     const counterText = await client.getText('#counter-value');
-
-	//     expect(counterText).toBe('Current value: -1');
-	// });
+test('opens the application window', async () => {
+ const app = await electron.launch({ args: [path.join(__dirname, '..', '..')] });
+ try {
+  const window = await app.firstWindow();
+  await expect(window).toHaveTitle('electron-react-typescript-webpack');
+  await expect(window.getByRole('link', { name: 'Learn React' })).toBeVisible();
+ } finally {
+  await app.close();
+ }
 });
