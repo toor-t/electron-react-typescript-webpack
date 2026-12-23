@@ -1,11 +1,11 @@
 /**
  * main
  */
-import { app, BrowserWindow, Event } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import * as path from 'path';
 import * as url from 'url';
 // tslint:disable-next-line:import-name
-import ElectronStore = require('electron-store');
+import ElectronStore from 'electron-store';
 
 export let win: BrowserWindow | null;
 
@@ -27,21 +27,7 @@ const config = new ElectronStore<IConfig>({
 	}
 });
 
-const installExtensions = async () => {
-	const installer = require('electron-devtools-installer');
-	const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
-	const extensions = ['REACT_DEVELOPER_TOOLS', 'REDUX_DEVTOOLS'];
-
-	return Promise.all(
-		extensions.map(name => installer.default(installer[name], forceDownload))
-	).catch(console.log);
-};
-
 const createWindow = async () => {
-	if (process.env.NODE_ENV !== 'production') {
-		await installExtensions();
-	}
-
 	const { width, height, x, y } = config.get('bounds');
 	win = new BrowserWindow({
 		width,
@@ -79,12 +65,12 @@ const createWindow = async () => {
 		win = null;
 	});
 
-	win.on('resize', (ev: Event) => {
+	win.on('resize', () => {
 		if (win) {
 			config.set('bounds', win.getBounds());
 		}
 	});
-	win.on('move', (ev: Event) => {
+	win.on('move', () => {
 		if (win) {
 			config.set('bounds', win.getBounds());
 		}

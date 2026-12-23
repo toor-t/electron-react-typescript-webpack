@@ -1,11 +1,10 @@
 import * as React from 'react';
-import * as renderer from 'react-test-renderer';
-
+import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
 import Application from '../../src/Application';
 
-describe('Application', () => {
-	it('renders correctly', () => {
-		const tree = renderer.create(<Application />).toJSON();
-		expect(tree).toMatchSnapshot();
-	});
+test('renders the application content', () => {
+ render(<Application />);
+ expect(screen.getByAltText('logo')).toBeInTheDocument();
+ expect(screen.getByRole('link', { name: 'Learn React' })).toHaveAttribute('href', 'https://reactjs.org');
 });

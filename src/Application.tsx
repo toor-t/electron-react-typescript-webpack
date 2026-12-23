@@ -2,8 +2,7 @@
  * Application
  */
 import * as React from 'react';
-// import logo from './logo.svg';
-const logo = require('./logo.svg');
+import logo from './logo.svg';
 import './Application.css';
 
 const Application: React.FunctionComponent = () => {
